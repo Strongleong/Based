@@ -5,7 +5,7 @@
 #include <based.h>
 
 int main(void) {
-    char *text = "I am 16 now";
+    char *text = "I am base 16 now";
     size_t text_length = strlen(text);
     size_t encoded_length = based16_get_based_len(text_length);
     char encoded[encoded_length];
