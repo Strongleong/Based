@@ -1,0 +1,9 @@
+FallbackFlags:
+  - -std=c99
+  - -I.
+Format:
+  Style: file
+If:
+  PathMatch: ['based.h']
+CompileFlags:
+  Add: [-DBASED_IMPLEMENTATION]
