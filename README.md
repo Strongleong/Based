@@ -26,11 +26,13 @@ If those types already defined, `BASED_NO_STD` will not redefined them. Just exc
 
 ## How to run tests
 
-```console
-./build.sh && ./out/test
-```
+Based uses build system [build.c](https://github.com/Strongleong/build.c)
 
-Run `./build.sh --help` to see which build flags you can customize
+```console
+cc -o build build.c   # once
+./build && ./out/test
+./build --help        # check this to see all flags and commands available
+```
 
 ## Tools
 
