@@ -2,8 +2,6 @@
 
 ## Upcoming
 
-## v0.1.0
-
 ### Fixed
 
 - Fixed off-by-one error in `based16_decode_custom()`
