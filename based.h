@@ -53,10 +53,11 @@
 
   Dependencies:
     - `stddef.h`: `size_t`
-    - `stdint.h`:  `uint8_t` and `uint32_t`
+    - `stdint.h`:  `int8_t`, `uint8_t` and `uint32_t`
 
   You can define `BASED_NO_STD` and if will not include dependencies and replace types like this:
     - `size_t`: `unsigned long long`
+    - `int8_t`: `char`
     - `uint8_t`: `unsigned char`
     - `uint32_t`: `unsigned int`
 
@@ -71,11 +72,29 @@
 #endif
 
 #ifdef BASED_NO_STD
+  #ifndef int8_t
+    #define int8_t char
+  #endif
+
+  #ifndef uint8_t
+    #define uint8_t unsigned char
+  #endif
+
+  #ifndef uint32_t
+    #define uint32_t unsigned int
+  #endif
+
   #ifndef size_t
     #define size_t unsigned long long
   #endif
+
+  #ifndef assert
+    #define assert()
+  #endif
 #else
+  #include <stdint.h>
   #include <stddef.h>
+  #include <assert.h>
 #endif
 
 #define BASED_VERSION_MAJOR    0
@@ -92,8 +111,8 @@
 extern "C" {
 #endif
 
-typedef int (fn_based_encode)(const char *clear_text, size_t clear_text_len, char *based_text);
-typedef int (fn_based_decode)(const char *based_text, size_t based_text_len, char *clear_text);
+typedef int8_t (fn_based_encode)(const char *clear_text, size_t clear_text_len, char *based_text);
+typedef int8_t (fn_based_decode)(const char *based_text, size_t based_text_len, char *clear_text);
 typedef size_t (fn_based_get_len)(size_t input_len);
 
 //
@@ -103,14 +122,14 @@ typedef size_t (fn_based_get_len)(size_t input_len);
 BASED_DEF size_t based64_get_based_len(size_t clear_text_len);
 BASED_DEF size_t based64_get_clear_len(size_t based_text_len);
 
-BASED_DEF int based64_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding);
-BASED_DEF int based64_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding);
+BASED_DEF int8_t based64_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding);
+BASED_DEF int8_t based64_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding);
 
-BASED_DEF int based64_encode(const char *clear_text, size_t clear_text_len, char *based_text);
-BASED_DEF int based64_decode(const char *based_text, size_t based_text_len, char *clear_text);
+BASED_DEF int8_t based64_encode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based64_decode(const char *based_text, size_t based_text_len, char *clear_text);
 
-BASED_DEF int based64_url_encode(const char *clear_text, size_t clear_text_len, char *based_text);
-BASED_DEF int based64_url_decode(const char *based_text, size_t based_text_len, char *clear_text);
+BASED_DEF int8_t based64_url_encode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based64_url_decode(const char *based_text, size_t based_text_len, char *clear_text);
 
 //
 // -------------- Based32 --------------
@@ -119,14 +138,14 @@ BASED_DEF int based64_url_decode(const char *based_text, size_t based_text_len, 
 BASED_DEF size_t based32_get_based_len(size_t clear_text_len);
 BASED_DEF size_t based32_get_clear_len(size_t based_text_len);
 
-BASED_DEF int based32_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding);
-BASED_DEF int based32_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding);
+BASED_DEF int8_t based32_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding);
+BASED_DEF int8_t based32_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding);
 
-BASED_DEF int based32_encode(const char *clear_text, size_t clear_text_len, char *based_text);
-BASED_DEF int based32_decode(const char *based_text, size_t based_text_len, char *clear_text);
+BASED_DEF int8_t based32_encode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based32_decode(const char *based_text, size_t based_text_len, char *clear_text);
 
-BASED_DEF int based32_hex_encode(const char *clear_text, size_t clear_text_len, char *based_text);
-BASED_DEF int based32_hex_decode(const char *based_text, size_t based_text_len, char *clear_text);
+BASED_DEF int8_t based32_hex_encode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based32_hex_decode(const char *based_text, size_t based_text_len, char *clear_text);
 
 //
 // -------------- Based16 --------------
@@ -135,11 +154,11 @@ BASED_DEF int based32_hex_decode(const char *based_text, size_t based_text_len, 
 BASED_DEF size_t based16_get_based_len(size_t clear_text_len);
 BASED_DEF size_t based16_get_clear_len(size_t based_text_len);
 
-BASED_DEF int based16_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet);
-BASED_DEF int based16_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table);
+BASED_DEF int8_t based16_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet);
+BASED_DEF int8_t based16_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table);
 
-BASED_DEF int based16_encode(const char *clear_text, size_t clear_text_len, char *based_text);
-BASED_DEF int based16_decode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based16_encode(const char *clear_text, size_t clear_text_len, char *based_text);
+BASED_DEF int8_t based16_decode(const char *clear_text, size_t clear_text_len, char *based_text);
 
 #ifdef __cplusplus
 } /* extern "C" */
@@ -148,17 +167,6 @@ BASED_DEF int based16_decode(const char *clear_text, size_t clear_text_len, char
 #endif /* end of include guard: BASED_H */
 
 #ifdef BASED_IMPLEMENTATION
-
-#ifdef BASED_NO_STD
-  #ifndef uint8_t
-    #define uint8_t unsigned char
-  #endif
-  #ifndef uint32_t
-    #define uint32_t unsigned int
-  #endif
-#else
-  #include <stdint.h>
-#endif
 
 static const unsigned char based_padding       = '=';
 static const unsigned char alphabet_64[65]     = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -241,7 +249,11 @@ BASED_DEF size_t based64_get_clear_len(size_t based_text_len) {
   return 3 * ((based_text_len >> 2) + 1);
 }
 
-BASED_DEF int based64_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding) {
+BASED_DEF int8_t based64_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding) {
+  assert(clear_text);
+  assert(based_text);
+  assert(alphabet);
+
   if (clear_text_len == 0) {
     *based_text = '\0';
     return 1;
@@ -277,7 +289,11 @@ BASED_DEF int based64_encode_custom(const char *clear_text, size_t clear_text_le
   return 0;
 }
 
-BASED_DEF int based64_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding) {
+BASED_DEF int8_t based64_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding) {
+  assert(based_text);
+  assert(clear_text);
+  assert(decode_table);
+
   if (based_text_len == 0) {
     *clear_text = '\0';
     return 1;
@@ -314,19 +330,19 @@ BASED_DEF int based64_decode_custom(const char *based_text, size_t based_text_le
   return 0;
 }
 
-BASED_DEF int based64_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
+BASED_DEF int8_t based64_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
   return based64_encode_custom(clear_text, clear_text_len, based_text, alphabet_64, based_padding);
 }
 
-BASED_DEF int based64_decode(const char *based_text, size_t based_text_len, char *clear_text) {
+BASED_DEF int8_t based64_decode(const char *based_text, size_t based_text_len, char *clear_text) {
   return based64_decode_custom(based_text, based_text_len, clear_text, decode_table_64, based_padding);
 }
 
-BASED_DEF int based64_url_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
+BASED_DEF int8_t based64_url_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
   return based64_encode_custom(clear_text, clear_text_len, based_text, alphabet_64_url, based_padding);
 }
 
-BASED_DEF int based64_url_decode(const char *based_text, size_t based_text_len, char *clear_text) {
+BASED_DEF int8_t based64_url_decode(const char *based_text, size_t based_text_len, char *clear_text) {
   return based64_decode_custom(based_text, based_text_len, clear_text, decode_table_64_url, based_padding);
 }
 
@@ -350,7 +366,11 @@ BASED_DEF size_t based32_get_clear_len(size_t based_text_len) {
   return based_text_len * 5 / 8 + 1;
 }
 
-BASED_DEF int based32_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding) {
+BASED_DEF int8_t based32_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet, const char padding) {
+  assert(clear_text);
+  assert(based_text);
+  assert(alphabet);
+
   if (clear_text_len == 0) {
     *based_text = '\0';
     return 1;
@@ -417,8 +437,12 @@ BASED_DEF int based32_encode_custom(const char *clear_text, size_t clear_text_le
   return 0;
 }
 
-BASED_DEF int based32_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding) {
+BASED_DEF int8_t based32_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table, const char padding) {
+  assert(based_text);
+  assert(clear_text);
+  assert(decode_table);
   (void) padding;
+
   if (based_text_len == 0) {
     *clear_text = '\0';
     return 1;
@@ -440,19 +464,19 @@ BASED_DEF int based32_decode_custom(const char *based_text, size_t based_text_le
   return 0;
 }
 
-BASED_DEF int based32_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
+BASED_DEF int8_t based32_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
   return based32_encode_custom(clear_text, clear_text_len, based_text, alphabet_32, based_padding);
 }
 
-BASED_DEF int based32_decode(const char *based_text, size_t based_text_len, char *clear_text) {
+BASED_DEF int8_t based32_decode(const char *based_text, size_t based_text_len, char *clear_text) {
   return based32_decode_custom(based_text, based_text_len, clear_text, decode_table_32, based_padding);
 }
 
-BASED_DEF int based32_hex_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
+BASED_DEF int8_t based32_hex_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
   return based32_encode_custom(clear_text, clear_text_len, based_text, alphabet_32_hex, based_padding);
 }
 
-BASED_DEF int based32_hex_decode(const char *based_text, size_t based_text_len, char *clear_text) {
+BASED_DEF int8_t based32_hex_decode(const char *based_text, size_t based_text_len, char *clear_text) {
   return based32_decode_custom(based_text, based_text_len, clear_text, decode_table_32_hex, based_padding);
 }
 
@@ -476,7 +500,11 @@ BASED_DEF size_t based16_get_clear_len(size_t based_text_len) {
   return based_text_len / 2 + 1;
 }
 
-BASED_DEF int based16_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet) {
+BASED_DEF int8_t based16_encode_custom(const char *clear_text, size_t clear_text_len, char *based_text, const unsigned char *alphabet) {
+  assert(clear_text);
+  assert(based_text);
+  assert(alphabet);
+
   if (clear_text_len == 0) {
     *based_text = '\0';
     return 1;
@@ -493,7 +521,11 @@ BASED_DEF int based16_encode_custom(const char *clear_text, size_t clear_text_le
   return 0;
 }
 
-BASED_DEF int based16_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table) {
+BASED_DEF int8_t based16_decode_custom(const char *based_text, size_t based_text_len, char *clear_text, const unsigned char *decode_table) {
+  assert(based_text);
+  assert(clear_text);
+  assert(decode_table);
+
   if (based_text_len == 0) {
     *clear_text = '\0';
     return 1;
@@ -502,7 +534,7 @@ BASED_DEF int based16_decode_custom(const char *based_text, size_t based_text_le
   const unsigned char *based = (unsigned char *)based_text;
   char *cursor = clear_text;
 
-  for (size_t i = 0; i < based_text_len; i += 2) {
+  for (size_t i = 0; i < based_text_len - 1; i += 2) {
     *cursor++ = decode_table[based[i]] << 4 | decode_table[based[i + 1]];
   }
 
@@ -510,11 +542,11 @@ BASED_DEF int based16_decode_custom(const char *based_text, size_t based_text_le
   return 0;
 }
 
-BASED_DEF int based16_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
+BASED_DEF int8_t based16_encode(const char *clear_text, size_t clear_text_len, char *based_text) {
   return based16_encode_custom(clear_text, clear_text_len, based_text, alphabet_16);
 }
 
-BASED_DEF int based16_decode(const char *based_text, size_t based_text_len, char *clear_text) {
+BASED_DEF int8_t based16_decode(const char *based_text, size_t based_text_len, char *clear_text) {
   return based16_decode_custom(based_text, based_text_len, clear_text, decode_table_16);
 }
 

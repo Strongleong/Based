@@ -128,6 +128,9 @@ int main(void) {
         based_get_clear_len = based16_get_clear_len;
         based_get_based_len = based16_get_based_len;
         break;
+      default:
+        assert(0 && "Unreachable:");
+        return 2;
     }
 
     size_t clear_case_len = strlen(test_case.clear_text);

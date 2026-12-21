@@ -60,5 +60,8 @@ int main(int argc, char* argv[]) {
     }
   }
 
+  (void) decode;
+  (void) ignore_garbage;
+
   return 0;
 }

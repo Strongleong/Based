@@ -14,11 +14,12 @@ Check out examples to see how to use this library
 ## Dependencies
 
  - `stddef.h`: `size_t`
- - `stdint.h`:  `uint8_t` and `uint32_t`
+ - `stdint.h`:  `int8_t`, `uint8_t` and `uint32_t`
 
 You can define `BASED_NO_STD` and if will not include dependencies and replace types like this:
 
  - `size_t`: `unsigned long long`
+ - `int8_t`: `char`
  - `uint8_t`: `unsigned char`
  - `uint32_t`: `unsigned int`
 
@@ -26,11 +27,13 @@ If those types already defined, `BASED_NO_STD` will not redefined them. Just exc
 
 ## How to run tests
 
-```console
-./build.sh && ./out/test
-```
+Based uses build system [build.c](https://github.com/Strongleong/build.c)
 
-Run `./build.sh --help` to see which build flags you can customize
+```console
+cc -o build build.c   # once
+./build && ./out/test
+./build --help        # check this to see all flags and commands available
+```
 
 ## Tools
 
