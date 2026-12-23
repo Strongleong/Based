@@ -67,7 +67,7 @@ jobs:
           repo="${GITHUB_REPOSITORY#*/}"
           name="$repo-$TAG"
           if [[ -n "$SOURCE" ]]; then
-            files=("$SOURCE" README.md LICENSE CHANGELOG.md)
+            files=("$SOURCE" README.md LICENSE CHANGELOG.md tools)
             if [[ -d examples ]]; then
               files+=(examples)
             elif [[ -f src/main.c ]]; then

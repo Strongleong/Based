@@ -11,6 +11,14 @@ Based also don't allocate on heap.
 
 Check out examples to see how to use this library
 
+## Table of Contents
+
+- [Dependencies](#dependencies)
+- [Build and test](#build-and-test)
+- [Tools](#tools)
+- [Examples](#examples)
+- [Related projects](#related-projects)
+
 ## Dependencies
 
  - `stddef.h`: `size_t`
@@ -25,19 +33,20 @@ You can define `BASED_NO_STD` and if will not include dependencies and replace t
 
 If those types already defined, `BASED_NO_STD` will not redefined them. Just exclude std headers.
 
-## How to run tests
+## Build and test
 
-Based uses build system [build.c](https://github.com/Strongleong/build.c)
+Based uses [build.c](https://github.com/Strongleong/build.c).
 
 ```console
-cc -o build build.c   # once
-./build && ./out/test
-./build --help        # check this to see all flags and commands available
+cc -o build build.c
+./build --help
 ```
+
+Run `./build` to compile the examples, tools and tests, then `./out/test` to run the tests.
 
 ## Tools
 
-`./utils/generate_decoding_table.c` - generates C lookup table for decoding custom alphabets
+`tools/generate_decoding_table.c` - generates C lookup table for decoding custom alphabets
 
 ```console
 Usage: ./out/generate_decoding_table [params] <aphabet>
@@ -226,3 +235,9 @@ int main(void) {
 ```
 
 Examples code in `./examples/` folder
+
+## Related projects
+
+- [strotp](https://github.com/Strongleong/strotp) — HOTP and TOTP with Base32 secrets in the CLI.
+- [Optly](https://github.com/Strongleong/Optly) — Command-line argument parsing in C.
+- [Strum](https://github.com/Strongleong/Strum) — Run command-line tests from `.tspec` files.
