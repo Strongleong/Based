@@ -1,0 +1,7 @@
+:version 2
+
+:test encoding_and_decoding
+:command run
+:blob executable 14
+../../out/test
+:int return 0

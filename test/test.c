@@ -139,8 +139,13 @@ int main(void) {
     size_t clear_text_len = based_get_clear_len(based_case_len);
     size_t based_text_len = based_get_based_len(clear_case_len);
 
-    char clear[clear_text_len];
-    char based[based_text_len];
+    char clear[128];
+    char based[128];
+
+    if (clear_text_len > sizeof(clear) || based_text_len > sizeof(based)) {
+      fprintf(stderr, "Test vector exceeds buffer size\n");
+      return 2;
+    }
 
     printf("EN: ");
     fflush(stdout);

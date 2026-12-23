@@ -1,19 +1,17 @@
 #include <stdio.h>
-#include <string.h>
 
 #define BASED_IMPLEMENTATION
 #include <based.h>
 
 int main(void) {
-    char *text = "SGVsbG8sIFdvcmxkIQ==";
-    size_t text_length = strlen(text);
-    size_t decoded_length = based64_get_clear_len(text_length);
-    char decoded[decoded_length];
+    const char text[] = "SGVsbG8sIFdvcmxkIQ==";
+    size_t text_length = sizeof(text) - 1;
+    char decoded[sizeof(text)];
 
     based64_decode(text, text_length, decoded);
 
     printf("Decoded: %s\n", decoded);
-    // outputs "Decoded: Hello, Wolrd!"
+    // outputs "Decoded: Hello, World!"
 
     return 0;
 }

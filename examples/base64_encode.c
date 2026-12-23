@@ -1,14 +1,12 @@
 #include <stdio.h>
-#include <string.h>
 
 #define BASED_IMPLEMENTATION
 #include <based.h>
 
 int main(void) {
-    char *text = "Hello, World!";
-    size_t text_length = strlen(text);
-    size_t encoded_length = based64_get_based_len(text_length);
-    char encoded[encoded_length];
+    const char text[] = "Hello, World!";
+    size_t text_length = sizeof(text) - 1;
+    char encoded[((sizeof(text) - 1 + 2) / 3) * 4 + 1];
 
     based64_encode(text, text_length, encoded);
 

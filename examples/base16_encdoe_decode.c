@@ -1,26 +1,23 @@
 #include <stdio.h>
-#include <string.h>
 
 #define BASED_IMPLEMENTATION
 #include <based.h>
 
 int main(void) {
-    char *text = "I am base 16 now";
-    size_t text_length = strlen(text);
-    size_t encoded_length = based16_get_based_len(text_length);
-    char encoded[encoded_length];
+    const char text[] = "I am base 16 now";
+    size_t text_length = sizeof(text) - 1;
+    char encoded[2 * (sizeof(text) - 1) + 1];
 
     based16_encode(text, text_length, encoded);
 
     printf("encoded: %s\n", encoded);
-    // outputs "encoded: 4920616D203136206E6F77"
+    // outputs "encoded: 4920616D2062617365203136206E6F77"
 
-    size_t decoded_length = based16_get_clear_len(encoded_length);
-    char decoded[decoded_length];
+    char decoded[sizeof(text)];
 
-    based16_decode(encoded, encoded_length, decoded);
+    based16_decode(encoded, sizeof(encoded) - 1, decoded);
     printf("decoded: %s\n", decoded);
-    // outputs "decoded: I am 16 now"
+    // outputs "decoded: I am base 16 now"
 
     return 0;
 }

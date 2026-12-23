@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 
 #define BASED_IMPLEMENTATION
 #include <based.h>
@@ -15,10 +14,9 @@ static const unsigned char decode_table_z_base[256] = {
 };
 
 int main(void) {
-  char *text = "jrogn5jyc7zsh5ubrbtgkedfp3ts63dfcoo8q4mwpyogg7muqtzs4edfp3ts63djp3uoXXXX";
-  size_t text_length = strlen(text);
-  size_t decoded_length = based32_get_clear_len(text_length);
-  char decoded[decoded_length];
+  const char text[] = "jrogn5jyc7zsh5ubrbtgkedfp3ts63dfcoo8q4mwpyogg7muqtzs4edfp3ts63djp3uoXXXX";
+  size_t text_length = sizeof(text) - 1;
+  char decoded[sizeof(text)];
 
   based32_decode_custom(text, text_length, decoded, decode_table_z_base, 'X');
 
