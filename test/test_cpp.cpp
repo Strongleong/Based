@@ -1,7 +1,6 @@
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <strings.h>
 #include <string>
 
 #define RED(str)   "\x1b[41m\x1b[30m" str"\x1b[0m"
